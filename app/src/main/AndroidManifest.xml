@@ -66,7 +66,7 @@
             <!-- Plugin activity called by Projectivy to configure it -->
             <meta-data
                 android:name="settingsActivity"
-                android:value=".SettingsActivity"/>
+                android:value="tv.projectivy.plugin.wallpaperprovider.werkstatt.SettingsActivity"/>
 
             <!-- Wie lange Projectivy die letzte Antwort behaelt, bevor es neu
                  fragt (5 Minuten, Refresh-Kompromiss aus dem Suite-Konzept) -->
