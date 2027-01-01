@@ -40,7 +40,24 @@ jobs:
           echo "version=$VERSION" >> "$GITHUB_OUTPUT"
 
       - name: Build debug APK
-        run: gradle :app:assembleDebug --no-daemon
+        run: |
+          set +e
+          gradle :app:assembleDebug --no-daemon --stacktrace > gradle-log.txt 2>&1
+          ergebnis=$?
+          set -e
+          if [ "$ergebnis" -ne 0 ]; then
+            echo "::error title=Gradle fehlgeschlagen::$(tail -n 8 gradle-log.txt | tr '\n' ' ' | head -c 700)"
+            tail -n 100 gradle-log.txt >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+
+      - name: Bei Misserfolg: Gradle-Log als Artifact
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gradle-log
+          path: gradle-log.txt
+          if-no-files-found: ignore
 
       - name: Rename APK
         run: |
