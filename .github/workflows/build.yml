@@ -51,13 +51,12 @@ jobs:
             exit 1
           fi
 
-      - name: Bei Misserfolg: Gradle-Log als Artifact
+      - name: Gradle-Log bei Misserfolg sichern
         if: failure()
         uses: actions/upload-artifact@v4
         with:
           name: gradle-log
           path: gradle-log.txt
-          if-no-files-found: ignore
 
       - name: Rename APK
         run: |
