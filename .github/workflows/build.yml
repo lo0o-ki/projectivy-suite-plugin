@@ -63,6 +63,7 @@ jobs:
       - name: Rename APK
         run: |
           cp app/build/outputs/apk/debug/app-debug.apk werkstatt-suite-provider.apk
+          cp app/build/outputs/apk/debug/app-debug.apk "werkstatt-suite-provider-$(grep '^versionName' gradle/libs.versions.toml | cut -d'"' -f2).apk"
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
@@ -83,4 +84,11 @@ jobs:
             TAG="latest"
           fi
           gh release delete "$TAG" --yes --cleanup-tag >/dev/null 2>&1 || true
-          gh release create "$TAG" werkstatt-suite-provider.apk "werkstatt-suite-provider-$VERSION.apk" --title "Werkstatt Suite Provider $VERSION ($TAG)" --notes-file CHANGELOG.md --target "$GITHUB_SHA"
+          set +e
+          gh release create "$TAG" werkstatt-suite-provider.apk "werkstatt-suite-provider-$VERSION.apk" --title "Werkstatt Suite Provider $VERSION ($TAG)" --notes-file CHANGELOG.md --target "$GITHUB_SHA" > release-log.txt 2>&1
+          ergebnis=$?
+          set -e
+          if [ "$ergebnis" -ne 0 ]; then
+            echo "::error title=Release fehlgeschlagen::$(tail -n 8 release-log.txt | tr '\n' ' ' | head -c 900)"
+            exit 1
+          fi
