@@ -1,0 +1,29 @@
+[versions]
+# --- Android SDK ---
+appId = "tv.projectivy.plugin.wallpaperprovider.werkstatt"
+compileSdk = "35"
+minSdk = "23"
+targetSdk = "34"
+versionCode = "1"
+versionName = "0.1.0"
+
+# --- Toolchain (bekannt gute Kombination, Bau-Stapel nach dem
+#     bewaehrten immich-projectivy-provider) ---
+kotlin = "2.0.21"
+agp = "8.7.3"
+
+# --- Libraries ---
+appcompat = "1.7.0"
+annotation = "1.9.0"
+leanback = "1.2.0"
+
+[libraries]
+androidx-appcompat = { module = "androidx.appcompat:appcompat", version.ref = "appcompat" }
+androidx-annotation = { module = "androidx.annotation:annotation", version.ref = "annotation" }
+androidx-leanback = { module = "androidx.leanback:leanback", version.ref = "leanback" }
+
+[plugins]
+android-application = { id = "com.android.application", version.ref = "agp" }
+android-library = { id = "com.android.library", version.ref = "agp" }
+kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }
+kotlin-parcelize = { id = "org.jetbrains.kotlin.plugin.parcelize", version.ref = "kotlin" }

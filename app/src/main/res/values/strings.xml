@@ -1,0 +1,14 @@
+<resources>
+    <string name="plugin_name">Werkstatt Suite</string>
+    <string name="plugin_beschreibung">Wallpaper aus der Werkstatt-Suite auf dem Heimnetz-PC. Server-Adresse und Token stehen im Suite-Fenster und in der Web-UI.</string>
+    <string name="plugin_uuid">b8d4f1a2-3c6e-4d7a-9f1b-2e5c8a7d4f6e</string>
+    <string name="projectivy_nicht_installiert">Achtung: Dieses Plugin benoetigt den Projectivy Launcher, er scheint nicht installiert zu sein.</string>
+    <string name="einstellungen">Einstellungen</string>
+    <string name="feld_server_titel">Server-Adresse</string>
+    <string name="feld_token_titel">Pairing-Token</string>
+    <string name="feld_anzahl_titel">Anzahl Wallpaper je Abruf</string>
+    <string name="feld_leer">(noch nicht gesetzt)</string>
+    <string name="aktion_speichern">Speichern und Verbindung testen</string>
+    <string name="test_ok">Verbindung zur Suite steht.</string>
+    <string name="test_fehler">Keine Verbindung - Suite gestartet? Adresse und Token geprueft?</string>
+</resources>
