@@ -61,22 +61,22 @@ class SettingsFragment : GuidedStepSupportFragment() {
     override fun onGuidedActionClicked(action: GuidedAction) {
         val text = action.editDescription?.toString() ?: ""
         when (action.id) {
-            AktionServer -> {
+            AKTION_SERVER -> {
                 PreferencesManager.serverUrl = text
                 action.description = text.ifBlank { getString(R.string.feld_leer) }
-                notifyActionChanged(findActionPositionById(AktionServer))
+                notifyActionChanged(findActionPositionById(AKTION_SERVER))
             }
-            AktionToken -> {
+            AKTION_TOKEN -> {
                 PreferencesManager.token = text
                 action.description = text.ifBlank { getString(R.string.feld_leer) }
-                notifyActionChanged(findActionPositionById(AktionToken))
+                notifyActionChanged(findActionPositionById(AKTION_TOKEN))
             }
-            AktionAnzahl -> {
+            AKTION_ANZAHL -> {
                 PreferencesManager.anzahl = text.toIntOrNull() ?: 8
                 action.description = PreferencesManager.anzahl.toString()
-                notifyActionChanged(findActionPositionById(AktionAnzahl))
+                notifyActionChanged(findActionPositionById(AKTION_ANZAHL))
             }
-            AktionSpeichern -> {
+            AKTION_SPEICHERN -> {
                 val adresse = PreferencesManager.serverUrl
                 Thread {
                     val ok = SuiteClient.verbindungOk(adresse)
@@ -95,9 +95,9 @@ class SettingsFragment : GuidedStepSupportFragment() {
     }
 
     companion object {
-        private const val AktionServer = 1L
-        private const val AktionToken = 2L
-        private const val AktionAnzahl = 3L
-        private const val AktionSpeichern = 4L
+        private const val AKTION_SERVER = 1L
+        private const val AKTION_TOKEN = 2L
+        private const val AKTION_ANZAHL = 3L
+        private const val AKTION_SPEICHERN = 4L
     }
 }
