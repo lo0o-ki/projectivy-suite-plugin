@@ -46,8 +46,9 @@ jobs:
           ergebnis=$?
           set -e
           if [ "$ergebnis" -ne 0 ]; then
-            echo "::error title=Gradle fehlgeschlagen::$(tail -n 8 gradle-log.txt | tr '\n' ' ' | head -c 700)"
-            tail -n 100 gradle-log.txt >> "$GITHUB_STEP_SUMMARY"
+            fehler=$(grep -A 8 -m 1 "What went wrong" gradle-log.txt | tr '\n' ' ' | head -c 1000)
+            echo "::error title=Gradle fehlgeschlagen::$fehler"
+            grep -B 4 -A 16 -m 1 "What went wrong" gradle-log.txt >> "$GITHUB_STEP_SUMMARY"
             exit 1
           fi
 
