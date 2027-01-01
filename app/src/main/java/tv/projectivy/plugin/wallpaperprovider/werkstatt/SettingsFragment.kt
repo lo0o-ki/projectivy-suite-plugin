@@ -15,6 +15,16 @@ import androidx.leanback.widget.GuidedAction
  */
 class SettingsFragment : GuidedStepSupportFragment() {
 
+    /**
+     * Das GuidedStep-Layout loest seine layout_weights ueber Theme-Attribute
+     * auf (?attr/guidedStepHeightWeight ...). Ohne geleitetes GuidedStep-Theme
+     * crasht das Aufblasen auf Android 11 mit NumberFormatException
+     * (Crash-Log 01.01.2027) - deshalb explizit das Leanback-GuidedStep-Theme.
+     */
+    override fun onProvideTheme(): Int {
+        return androidx.leanback.R.style.Theme_Leanback_GuidedStep
+    }
+
     override fun onCreateGuidance(savedInstanceState: Bundle?): Guidance {
         val beschreibung = "v" + BuildConfig.VERSION_NAME +
             "\n\n" + getString(R.string.plugin_beschreibung)

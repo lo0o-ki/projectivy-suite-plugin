@@ -10,6 +10,7 @@
         <item name="android:windowActivityTransitions">true</item>
         <item name="android:windowContentTransitions">true</item>
         <item name="android:windowTranslucentStatus">true</item>
+        <item name="guidedStepTheme">@style/Theme_Leanback_GuidedStep</item>
         <item name="colorPrimary">#0b0d16</item>
         <item name="colorAccent">#8fb3ff</item>
     </style>
