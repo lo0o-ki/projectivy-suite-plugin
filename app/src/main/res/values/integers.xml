@@ -1,5 +1,5 @@
 <resources>
     <!-- Wie lange Projectivy die letzte Antwort behaelt, bevor es neu fragt
          (5 Minuten, Refresh-Kompromiss aus dem Suite-Konzept). -->
-    <integer name="items_cache_duration_millis">300000</integer>
+    <integer name="items_cache_duration_millis">30000</integer>
 </resources>
