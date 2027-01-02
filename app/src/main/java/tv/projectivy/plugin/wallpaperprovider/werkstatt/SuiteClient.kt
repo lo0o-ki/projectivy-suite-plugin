@@ -33,6 +33,8 @@ object SuiteClient {
     /** Verbindungstest fuer die Einstellungen: /api/status ist offen im Heimnetz. */
     fun verbindungOk(server: String): Boolean {
         val adresse = basis(server)
+        Log.e("WerkstattSuite", "Teste Adresse: '" + adresse + "' (Laenge " +
+              adresse.length + ", Roh-Eingabe '" + server + "')")
         if (adresse.isEmpty()) return false
         return try {
             letzterFehler = null
