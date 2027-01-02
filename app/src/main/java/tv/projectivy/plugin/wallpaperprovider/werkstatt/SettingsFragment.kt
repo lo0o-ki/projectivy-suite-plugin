@@ -93,7 +93,8 @@ class SettingsFragment : GuidedStepSupportFragment() {
                     val aktivitaet = activity
                     aktivitaet?.runOnUiThread {
                         val meldung = if (ok) getString(R.string.test_ok)
-                            else getString(R.string.test_fehler)
+                            else getString(R.string.test_fehler) +
+                                (SuiteClient.letzterFehler?.let { " (" + it + ")" } ?: "")
                         Toast.makeText(requireContext(), meldung, Toast.LENGTH_LONG).show()
                         if (ok) {
                             (aktivitaet as? SettingsActivity)?.wallpaperUpdateAnfordern()

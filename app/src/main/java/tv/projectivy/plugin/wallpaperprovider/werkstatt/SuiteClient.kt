@@ -1,6 +1,7 @@
 package tv.projectivy.plugin.wallpaperprovider.werkstatt
 
 import android.os.Build
+import android.util.Log
 import org.json.JSONObject
 import java.net.HttpURLConnection
 import java.net.URL
@@ -14,6 +15,9 @@ import java.net.URL
  * Nur java.net und org.json - keine zusaetzlichen Abhaengigkeiten.
  */
 object SuiteClient {
+
+    /** Diagnose 02.01.2027: letzte Fehlerursache des Verbindungstests. */
+    @Volatile var letzterFehler: String? = null
 
     data class SuiteWallpaper(val url: String, val titel: String)
 
@@ -31,6 +35,7 @@ object SuiteClient {
         val adresse = basis(server)
         if (adresse.isEmpty()) return false
         return try {
+            letzterFehler = null
             val verbindung = URL(adresse + "/api/status").openConnection() as HttpURLConnection
             verbindung.connectTimeout = 4000
             verbindung.readTimeout = 5000
@@ -38,6 +43,8 @@ object SuiteClient {
             verbindung.disconnect()
             JSONObject(antwort).optBoolean("ok", false)
         } catch (e: Exception) {
+            letzterFehler = e.javaClass.simpleName + ": " + e.message
+            Log.e("WerkstattSuite", "Verbindungstest fehlgeschlagen: " + letzterFehler)
             false
         }
     }
@@ -80,6 +87,8 @@ object SuiteClient {
             }
             wallpapers
         } catch (e: Exception) {
+            Log.e("WerkstattSuite", "Wallpaper-Abruf fehlgeschlagen: " +
+                  e.javaClass.simpleName + ": " + e.message)
             leerOderFallback()
         }
     }
